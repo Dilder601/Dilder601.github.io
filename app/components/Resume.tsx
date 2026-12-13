@@ -2,11 +2,54 @@
 
 import ActionButton from '@/app/components/ActionButton';
 import Image from 'next/image';
+import { useState, type ReactNode } from 'react';
+
+type ResumeFocus = 'plsql' | 'apex' | 'combined';
+
+const resumeProfiles: Record<ResumeFocus, { label: string; title: string; skills: string; summary: ReactNode }> = {
+    plsql: {
+        label: 'Oracle PL/SQL Developer',
+        title: 'Oracle PL/SQL Developer',
+        skills: 'PL/SQL (Packages, Procedures, Functions, Triggers), SQL, Oracle Database, Query Tuning, Schema Design, REST APIs, ORDS',
+        summary: <>Oracle PL/SQL Developer with <strong>6+ years</strong> of experience building and optimizing enterprise database systems for ERP operations. Skilled in PL/SQL development, SQL tuning, schema design, bulk processing, and REST integrations, with a track record supporting <strong>4,000+ daily operational users</strong> across pharmaceutical, healthcare, and retail businesses under JMI Group.</>,
+    },
+    apex: {
+        label: 'Oracle APEX Developer',
+        title: 'Oracle APEX Developer',
+        skills: 'Oracle APEX (18.x–23.x), Dynamic Actions, Interactive Reports and Grids, Custom Plugins, Responsive UI, JavaScript, REST APIs, ORDS',
+        summary: <>Oracle APEX Developer and Oracle APEX Cloud Developer Certified Professional with <strong>6+ years</strong> of experience delivering responsive, data-driven ERP applications. Experienced in translating business workflows into secure APEX solutions used by <strong>4,000+ daily operational users</strong> across pharmaceutical, healthcare, and retail businesses under JMI Group.</>,
+    },
+    combined: {
+        label: 'Oracle APEX & PL/SQL Developer',
+        title: 'Oracle APEX & PL/SQL Developer',
+        skills: 'Oracle APEX, PL/SQL, Oracle Database, SQL Tuning, REST APIs, ORDS, ERP Architecture',
+        summary: <>Results-driven <strong>Oracle APEX &amp; PL/SQL Engineer</strong> with <strong>6+ years</strong> of hands-on experience designing, developing, and optimizing high-concurrency enterprise ERP applications, database schemas, and RESTful web services. Oracle APEX Cloud Developer Certified with a proven track record supporting <strong>4,000+ daily operational users</strong> across pharmaceutical, healthcare, and retail businesses under JMI Group. Deep expertise in SQL query tuning, partitioning, bulk processing, and building scalable business process automation.</>,
+    },
+};
 
 export default function Resume() {
+    const [resumeFocus, setResumeFocus] = useState<ResumeFocus>('combined');
+    const profile = resumeProfiles[resumeFocus];
+
     return (
         <div className="min-h-screen bg-slate-100 dark:bg-slate-950 py-8 px-4 sm:px-6 lg:px-8 print:bg-white print:p-0 print:m-0">
             <ActionButton />
+
+            <nav aria-label="Resume version" className="mx-auto mb-5 flex max-w-4xl flex-wrap justify-center gap-2 print:hidden">
+                {(Object.keys(resumeProfiles) as ResumeFocus[]).map((focus) => (
+                    <button
+                        key={focus}
+                        type="button"
+                        aria-pressed={resumeFocus === focus}
+                        onClick={() => setResumeFocus(focus)}
+                        className={`rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${resumeFocus === focus
+                            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
+                            : 'border-slate-300 bg-white text-slate-700 hover:border-indigo-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:text-indigo-300'}`}
+                    >
+                        {resumeProfiles[focus].label}
+                    </button>
+                ))}
+            </nav>
 
             {/* Resume Container — A4 Dimensions & Clean Single-Column Layout */}
             <div className="mx-auto max-w-4xl bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xl border border-slate-200/80 dark:border-slate-800 p-8 sm:p-12 md:p-14 print:shadow-none print:border-none print:p-8 print:max-w-none print:text-black print:bg-white transition-colors">
@@ -20,10 +63,10 @@ export default function Resume() {
                                 DILDER HOSSAIN
                             </h1>
                             <p className="text-lg font-bold text-slate-800 dark:text-slate-200 print:text-black">
-                                Oracle APEX &amp; PL/SQL Engineer
+                                {profile.title}
                             </p>
                             <p className="text-xs font-semibold text-slate-600 dark:text-slate-400 tracking-wide print:text-slate-700">
-                                Oracle APEX &bull; PL/SQL &bull; Oracle Database 19c &bull; SQL Tuning &bull; REST APIs &bull; ERP Architecture
+                                {profile.skills}
                             </p>
 
                             {/* Contact Info Line */}
@@ -66,7 +109,7 @@ export default function Resume() {
                             PROFESSIONAL SUMMARY
                         </h2>
                         <p className="mt-3 text-xs leading-relaxed text-slate-700 dark:text-slate-300 text-justify print:text-black">
-                            Results-driven <strong>Oracle APEX &amp; PL/SQL Engineer</strong> with <strong>5+ years</strong> of hands-on experience designing, developing, and optimizing high-concurrency enterprise ERP applications, database schemas, and RESTful web services. Oracle APEX Cloud Developer Certified with a proven track record supporting <strong>4,000+ daily operational users</strong> across pharmaceutical, healthcare, and retail businesses under JMI Group. Deep expertise in SQL query tuning, partitioning, bulk processing, and building scalable business process automation.
+                            {profile.summary}
                         </p>
                     </section>
 
@@ -79,6 +122,10 @@ export default function Resume() {
                             <p>
                                 <strong className="font-semibold text-slate-900 dark:text-white print:text-black">Languages &amp; Core:</strong>{' '}
                                 SQL, PL/SQL (Packages, Procedures, Functions, Triggers), JavaScript, HTML5, CSS3, Bootstrap
+                            </p>
+                            <p>
+                                <strong className="font-semibold text-slate-900 dark:text-white print:text-black">Currently Learning:</strong>{' '}
+                                C, Python, Java
                             </p>
                             <p>
                                 <strong className="font-semibold text-slate-900 dark:text-white print:text-black">Databases &amp; Architecture:</strong>{' '}
@@ -118,7 +165,7 @@ export default function Resume() {
                             <div>
                                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                                     <h3 className="text-xs font-bold text-slate-950 dark:text-white print:text-black">
-                                        Software Engineer (Oracle APEX &amp; Database)
+                                        Sr. Software Engineer (Oracle APEX &amp; Database)
                                     </h3>
                                     <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 print:text-slate-700">
                                         February 2021 &ndash; Present
@@ -294,6 +341,21 @@ export default function Resume() {
                         </h2>
 
                         <div className="mt-3 space-y-3 text-xs text-slate-700 dark:text-slate-300 print:text-black">
+                            <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                                <div>
+                                    <h3 className="font-bold text-slate-900 dark:text-white print:text-black">
+                                        Post Graduate Diploma in IT (PGDIT)
+                                    </h3>
+                                    <p className="text-slate-600 dark:text-slate-400 print:text-slate-700">
+                                        Institute of Information Technology (IIT), Jahangirnagar University
+                                    </p>
+                                </div>
+                                <div className="text-left sm:text-right text-[11px] text-slate-600 dark:text-slate-400 print:text-slate-700">
+                                    <p className="font-semibold">Currently studying</p>
+                                    <p>Savar, Bangladesh</p>
+                                </div>
+                            </div>
+
                             <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
                                 <div>
                                     <h3 className="font-bold text-slate-900 dark:text-white print:text-black">

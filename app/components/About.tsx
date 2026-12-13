@@ -307,6 +307,13 @@ export default function About() {
                             </h3>
                             <ul className="space-y-3.5">
                                 <li className="flex items-start gap-4">
+                                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9]" />
+                                    <div>
+                                        <p className="text-sm font-bold text-slate-950 dark:text-white">Post Graduate Diploma in IT (PGDIT)</p>
+                                        <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">Institute of Information Technology (IIT), Jahangirnagar University &bull; Currently studying</p>
+                                    </div>
+                                </li>
+                                <li className="flex items-start gap-4">
                                     <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]" />
                                     <div>
                                         <p className="text-sm font-bold text-slate-950 dark:text-white">Diploma in Database Design &amp; Development (DDD)</p>
